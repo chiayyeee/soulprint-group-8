@@ -4,7 +4,7 @@
  * Group A-8 | 11533175 陳菲菲 & 11533178 郭蓮嘉
  */
 
-import { TEAM_INFO } from './data.js';
+import { TEAM_INFO, CHARACTER_REFERENCES, COMPATIBILITY_SYSTEM } from './data.js';
 import { QuizEngine } from './quiz-engine.js';
 import { StorageManager } from './storage.js';
 
@@ -31,11 +31,10 @@ let lastAnnounce = '';
 
 const STICKERS = {
   daydreamer: `<svg viewBox="0 0 120 120" aria-hidden="true">
-    <ellipse cx="60" cy="74" rx="34" ry="18" fill="#C7D2FE" stroke="#1c1730" stroke-width="3"/>
-    <ellipse cx="40" cy="70" rx="18" ry="13" fill="#fff" stroke="#1c1730" stroke-width="3"/>
-    <ellipse cx="78" cy="66" rx="20" ry="14" fill="#FEF08A" stroke="#1c1730" stroke-width="3"/>
-    <path d="M88 28l2.2 6.2 6.3 2.1-6.3 2.2-2.2 6.2-2.1-6.2-6.3-2.2 6.3-2.1z" fill="#F97316" stroke="#1c1730" stroke-width="2"/>
-    <circle cx="28" cy="36" r="3" fill="#2563EB"/>
+    <path d="M36 66c-10 0-14-9-10-17-2-10 7-19 18-16 5-10 22-11 29-1 11-3 21 5 19 16 6 7 1 18-9 18z" fill="#EEF2FF" stroke="#1c1730" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M58 35l3.5 9.5 9.5 3.5-9.5 3.5-3.5 9.5-3.5-9.5-9.5-3.5 9.5-3.5z" fill="#2563EB" stroke="#1c1730" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="38" cy="79" r="6" fill="#C7D2FE" stroke="#1c1730" stroke-width="3"/>
+    <circle cx="27" cy="91" r="3.5" fill="#2563EB" stroke="#1c1730" stroke-width="2.5"/>
   </svg>`,
   observer: `<svg viewBox="0 0 120 120" aria-hidden="true">
     <path d="M18 62c14-22 28-32 42-32s28 10 42 32c-14 22-28 32-42 32S32 84 18 62z" fill="#ECFDF5" stroke="#1c1730" stroke-width="3"/>
@@ -57,10 +56,13 @@ const STICKERS = {
     <path d="M60 36l10 24-10-4-10 4z" fill="#1D4ED8" stroke="#1c1730" stroke-width="2"/>
   </svg>`,
   creator: `<svg viewBox="0 0 120 120" aria-hidden="true">
-    <path d="M30 78c8-28 18-40 34-40 8 0 12 6 12 14 0 16-10 20-18 24-8 4-6 16 4 18 14 2 28-8 32-8" fill="none" stroke="#1c1730" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="38" cy="42" r="10" fill="#FDE047" stroke="#1c1730" stroke-width="3"/>
-    <circle cx="78" cy="36" r="8" fill="#FB923C" stroke="#1c1730" stroke-width="3"/>
-    <circle cx="86" cy="70" r="9" fill="#F43F5E" stroke="#1c1730" stroke-width="3"/>
+    <g transform="translate(54 66) rotate(-45)">
+      <rect x="-40" y="-9" width="10" height="18" rx="3" fill="#FFF1F2" stroke="#1c1730" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="-32" y="-9" width="50" height="18" rx="2" fill="#F43F5E" stroke="#1c1730" stroke-width="3" stroke-linejoin="round"/>
+      <polygon points="18,-9 34,0 18,9" fill="#FEF08A" stroke="#1c1730" stroke-width="3" stroke-linejoin="round"/>
+      <polygon points="28,-3.5 34,0 28,3.5" fill="#1c1730"/>
+    </g>
+    <path d="M88 21l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FDE047" stroke="#1c1730" stroke-width="2" stroke-linejoin="round"/>
   </svg>`,
   dreamchaser: `<svg viewBox="0 0 120 120" aria-hidden="true">
     <path d="M60 22l8 20 22 2-16 14 5 21-19-12-19 12 5-21-16-14 22-2z" fill="#FDE047" stroke="#1c1730" stroke-width="3"/>
@@ -306,6 +308,59 @@ function compatibleLinks(archetype) {
   }).join('');
 }
 
+function characterEnergySection(archetype) {
+  const list = Array.isArray(CHARACTER_REFERENCES[archetype.id]) ? CHARACTER_REFERENCES[archetype.id] : [];
+  if (!list.length) return '';
+  const cards = list.map((item) => `
+    <article class="character-card">
+      <div class="character-portrait">
+        <img src="${esc(item.portrait)}" alt="${esc(item.name)} portrait" loading="lazy">
+      </div>
+      <div class="character-copy">
+        <h3>${esc(item.name)}</h3>
+        <p>${esc(item.explanation)}</p>
+      </div>
+    </article>
+  `).join('');
+  return `
+    <section class="character-section">
+      <h2>Your Fictional Character Energy · 角色共鳴</h2>
+      <div class="character-grid">${cards}</div>
+    </section>
+  `;
+}
+
+function compatibilityCard(entry, kind) {
+  const other = archetypes[entry.id];
+  if (!other) return '';
+  return `
+    <a class="compat-card compat-${kind}" href="#/explore/${encodeURIComponent(other.id)}">
+      <div class="compat-head">
+        <strong>${esc(other.name)}</strong>
+        <small lang="zh-Hant">${esc(other.subtitle || '')}</small>
+      </div>
+      <p>${esc(entry.reason)}</p>
+    </a>
+  `;
+}
+
+function compatibilitySection(archetype) {
+  const data = COMPATIBILITY_SYSTEM[archetype.id];
+  if (!data) return '';
+  const perfect = (Array.isArray(data.perfect) ? data.perfect : []).map((entry) => compatibilityCard(entry, 'perfect')).join('');
+  const tricky = (Array.isArray(data.tricky) ? data.tricky : []).map((entry) => compatibilityCard(entry, 'tricky')).join('');
+  if (!perfect && !tricky) return '';
+  return `
+    <section class="compat-section">
+      <h2>Personality Compatibility · 性格相性</h2>
+      <div class="compat-groups">
+        ${perfect ? `<div class="compat-group"><h3>Perfect Pairs · 最佳拍檔</h3><div class="compat-grid">${perfect}</div></div>` : ''}
+        ${tricky ? `<div class="compat-group"><h3>Tricky Pairs · 磨合組合</h3><div class="compat-grid">${tricky}</div></div>` : ''}
+      </div>
+    </section>
+  `;
+}
+
 function portraitBlocks(archetype) {
   const colors = palette(archetype);
   const friends = compatibleLinks(archetype);
@@ -324,6 +379,8 @@ function portraitBlocks(archetype) {
         ${bulletList(archetype.quirks)}
       </article>
     </section>
+    ${characterEnergySection(archetype)}
+    ${compatibilitySection(archetype)}
     ${colors ? `<section class="palette-block"><h2>Color story · 色彩</h2><ul class="swatches">${colors}</ul></section>` : ''}
     ${friends ? `<section><h2>Kindred spirits · 相近原型</h2><div class="pill-row">${friends}</div></section>` : ''}
   `;

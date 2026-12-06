@@ -464,3 +464,141 @@ export const TEAM_INFO = {
   tagline: "Discover the little things that make you, you.",
   description: "SOULPRINT is an interactive personality discovery experience inspired by independent creative zines and scrapbook editorial aesthetics. It celebrates everyday nuances, transforming micro-moments into personal visual archetypes."
 };
+
+export const CHARACTER_REFERENCES = {
+  daydreamer: [
+    {
+      name: "Luna Lovegood",
+      portrait: "./assets/characters/luna-lovegood.jpg",
+      explanation: "Sees beauty and possibilities in things other people overlook."
+    },
+    {
+      name: "Alice (Alice in Wonderland)",
+      portrait: "./assets/characters/alice.jpg",
+      explanation: "Lets curiosity and imagination lead her into extraordinary worlds."
+    }
+  ],
+  observer: [
+    {
+      name: "Hermione Granger",
+      portrait: "./assets/characters/hermione-granger.jpg",
+      explanation: "Notices details, thinks things through, and loves understanding how things work."
+    },
+    {
+      name: "Velma Dinkley",
+      portrait: "./assets/characters/velma-dinkley.jpg",
+      explanation: "Uses careful observation and logic to uncover what others miss."
+    }
+  ],
+  collector: [
+    {
+      name: "Belle",
+      portrait: "./assets/characters/belle.jpg",
+      explanation: "Finds meaning in books, stories, and the little things worth keeping."
+    },
+    {
+      name: "Mabel Pines",
+      portrait: "./assets/characters/mabel-pines.jpg",
+      explanation: "Loves collecting colorful keepsakes and holding onto special memories."
+    }
+  ],
+  explorer: [
+    {
+      name: "Moana",
+      portrait: "./assets/characters/moana.jpg",
+      explanation: "Follows her curiosity and isn't afraid to venture beyond familiar places."
+    },
+    {
+      name: "Bilbo Baggins",
+      portrait: "./assets/characters/bilbo-baggins.jpg",
+      explanation: "Discovers courage and excitement through unexpected adventures."
+    }
+  ],
+  creator: [
+    {
+      name: "Rapunzel",
+      portrait: "./assets/characters/rapunzel.jpg",
+      explanation: "Expresses herself through painting, crafting, and endless creative ideas."
+    },
+    {
+      name: "Hiro Hamada",
+      portrait: "./assets/characters/hiro-hamada.jpg",
+      explanation: "Turns imagination and curiosity into inventions and original creations."
+    }
+  ],
+  dreamchaser: [
+    {
+      name: "Tiana",
+      portrait: "./assets/characters/tiana.jpg",
+      explanation: "Works persistently toward her dreams and turns ambition into action."
+    },
+    {
+      name: "Mulan",
+      portrait: "./assets/characters/mulan.jpg",
+      explanation: "Faces challenges with determination and keeps moving forward despite obstacles."
+    }
+  ]
+};
+
+export const COMPATIBILITY_SYSTEM = {
+  daydreamer: {
+    perfect: [
+      { id: "creator", reason: "You dream up endless possibilities, while they bring those ideas to life." },
+      { id: "dreamchaser", reason: "They give your wandering imagination a direction without taking away its magic." }
+    ],
+    tricky: [
+      { id: "collector", reason: "You love exploring possibilities, while they prefer holding onto familiar details and memories." },
+      { id: "explorer", reason: "You enjoy getting lost in your imagination, while they want to experience everything firsthand." }
+    ]
+  },
+  observer: {
+    perfect: [
+      { id: "collector", reason: "You notice the details, while they make sure none of those little moments are forgotten." },
+      { id: "explorer", reason: "They bring you new experiences, while you help them notice what others might overlook." }
+    ],
+    tricky: [
+      { id: "creator", reason: "You prefer thinking things through, while they experiment and create as they go." },
+      { id: "dreamchaser", reason: "You take your time understanding the world, while they are already racing toward the next goal." }
+    ]
+  },
+  collector: {
+    perfect: [
+      { id: "observer", reason: "You treasure the little details, while they are naturally good at noticing them." },
+      { id: "creator", reason: "You gather inspiration from the world, while they transform it into something new." }
+    ],
+    tricky: [
+      { id: "daydreamer", reason: "You like holding onto what matters, while they are always drifting toward something new." },
+      { id: "dreamchaser", reason: "You enjoy collecting meaningful moments, while they are focused on what comes next." }
+    ]
+  },
+  explorer: {
+    perfect: [
+      { id: "observer", reason: "You discover new places, while they help you appreciate the details along the way." },
+      { id: "dreamchaser", reason: "You both love moving forward, turning every new experience into another opportunity." }
+    ],
+    tricky: [
+      { id: "daydreamer", reason: "You want to live the adventure, while they might be perfectly happy imagining it." },
+      { id: "creator", reason: "You prefer discovering what already exists, while they enjoy changing things into something new." }
+    ]
+  },
+  creator: {
+    perfect: [
+      { id: "daydreamer", reason: "They bring endless ideas, while you give those ideas a shape and a life." },
+      { id: "collector", reason: "They bring you inspiration from everywhere, while you turn it into something uniquely yours." }
+    ],
+    tricky: [
+      { id: "observer", reason: "You love learning through experimentation, while they prefer observing before making a move." },
+      { id: "explorer", reason: "You enjoy building your own worlds, while they would rather discover the world outside." }
+    ]
+  },
+  dreamchaser: {
+    perfect: [
+      { id: "daydreamer", reason: "They help you imagine what is possible, while you find the courage to make it happen." },
+      { id: "explorer", reason: "You both thrive on new possibilities and are never afraid to take the next step." }
+    ],
+    tricky: [
+      { id: "observer", reason: "You are eager to move forward, while they prefer to pause and consider every detail." },
+      { id: "collector", reason: "You are focused on future milestones, while they find meaning in preserving the moments behind you." }
+    ]
+  }
+};
